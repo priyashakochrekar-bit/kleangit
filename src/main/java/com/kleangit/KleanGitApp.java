@@ -2,7 +2,6 @@ package com.kleangit;
 
 import com.kleangit.command.InstallHookCommand;
 import com.kleangit.command.ScanCommand;
-import com.kleangit.command.WebCommand;
 
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -19,8 +18,7 @@ import picocli.CommandLine.Command;
     mixinStandardHelpOptions = true,
     subcommands = {
         ScanCommand.class,
-        InstallHookCommand.class,
-        WebCommand.class
+        InstallHookCommand.class
     }
 )
 public class KleanGitApp implements Runnable {

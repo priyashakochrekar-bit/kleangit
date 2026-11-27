@@ -21,8 +21,6 @@
    - `kleangit scan --history` audits the last 50 commit diffs.
    - `--format sarif` exports **SARIF v2.1.0 JSON** for GitHub Code Scanning.
    - Exit codes: `0` (Clean), `1` (Critical / `--fail-on-warn`), `2` (Warnings only).
-5. **Interactive Web Playground (`web`)**
-   - `kleangit web` launches a live browser UI powered by Java's built-in `HttpServer`.
 
 ---
 
@@ -46,14 +44,10 @@ java -jar target/kleangit.jar scan . --modules bloat --fix
 
 # Install pre-commit hook
 java -jar target/kleangit.jar install-hook
-
-# Launch interactive web playground (http://localhost:8080)
-java -jar target/kleangit.jar web
 ```
 
 ---
 
-## 🌐 Live Demo Deployment
+## 🌐 Try in Browser (No Setup)
 
 - **1-Click Browser Terminal:** [Open in GitHub Codespaces](https://codespaces.new/priyashakochrekar-bit/kleangit)
-- **Deploy Web Playground (Render / Railway):** Connect this repository using the included `Dockerfile`. It automatically listens on `$PORT` (default `8080`) and serves the interactive UI at `/`.
