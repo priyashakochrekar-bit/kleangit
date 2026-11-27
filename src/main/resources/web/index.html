@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KleanGit — Interactive DevSecOps Playground</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --red: #f85149;
+      --yellow: #d29922;
+      --green: #3fb950;
+      --blue: #58a6ff;
+      --accent: #238636;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand h1 { font-size: 1.6rem; display: flex; align-items: center; gap: 10px; }
+    .badge {
+      font-size: 0.75rem;
+      background: #1f6feb33;
+      color: var(--blue);
+      border: 1px solid #1f6feb66;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .brand p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: #2ea043;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #2ea043; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    input[type="text"], textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+    textarea { min-height: 220px; resize: vertical; }
+    .modules { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.85rem; }
+    .modules label { display: flex; align-items: center; gap: 6px; color: var(--text); cursor: pointer; margin: 0; }
+    .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+    .tab.active { background: #30363d; color: var(--text); font-weight: 600; }
+    .terminal {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+      min-height: 280px;
+      max-height: 420px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .finding {
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--muted);
+      background: #161b22;
+    }
+    .finding.CRITICAL { border-left-color: var(--red); }
+    .finding.WARNING { border-left-color: var(--yellow); }
+    .finding.CLEAN { border-left-color: var(--green); color: var(--green); }
+    .sev-CRITICAL { color: var(--red); font-weight: 700; }
+    .sev-WARNING { color: var(--yellow); font-weight: 700; }
+    .summary-bar {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>🛡️ KleanGit <span class="badge">Live DevSecOps Engine</span></h1>
+        <p>Pre-commit secret detection, file bloat guard, and unused dependency scanner — running live on Java 17.</p>
+      </div>
+      <a class="btn" href="https://github.com/priyashakochrekar-bit/kleangit" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+    </header>
+
+    <div class="presets">
+      <span style="color:var(--muted);font-size:0.85rem;align-self:center;">Try a preset:</span>
+      <button class="btn" onclick="loadPreset('secrets')">🔴 Leaked Secrets</button>
+      <button class="btn" onclick="loadPreset('bloat')">🟡 File Bloat (.sql)</button>
+      <button class="btn" onclick="loadPreset('deps')">🟡 Unused Node Deps</button>
+      <button class="btn" onclick="loadPreset('clean')">🟢 Clean Code</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Input Repository File</span>
+          <span style="color:var(--muted);font-size:0.78rem;">Scanned in isolated temp sandbox</span>
+        </div>
+
+        <div>
+          <label for="filePath">File Path (e.g., src/config.env, dump.sql, package.json)</label>
+          <input type="text" id="filePath" value="src/config.env" />
+        </div>
+
+        <div>
+          <label for="fileContent">File Content</label>
+          <textarea id="fileContent"></textarea>
+        </div>
+
+        <div class="modules">
+          <label><input type="checkbox" id="modSecrets" checked /> Secrets (13 rules + Entropy)</label>
+          <label><input type="checkbox" id="modBloat" checked /> File Bloat</label>
+          <label><input type="checkbox" id="modDeps" checked /> Unused Dependencies</label>
+        </div>
+
+        <button class="btn btn-primary" onclick="runScan()">▶ Run KleanGit Scan</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Scan Output</span>
+          <span id="exitBadge" class="badge" style="display:none;"></span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" id="tabConsole" onclick="switchTab('console')">Console Report</button>
+          <button class="tab" id="tabSarif" onclick="switchTab('sarif')">SARIF v2.1.0 JSON</button>
+        </div>
+
+        <div class="summary-bar" id="summaryBar">
+          <span>Critical: <strong id="cntCritical" style="color:var(--red)">0</strong></span>
+          <span>Warnings: <strong id="cntWarning" style="color:var(--yellow)">0</strong></span>
+          <span>Total: <strong id="cntTotal">0</strong></span>
+        </div>
+
+        <div class="terminal" id="consoleOutput">Click "Run KleanGit Scan" or choose a preset above to test live.</div>
+        <pre class="terminal hidden" id="sarifOutput"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      secrets: {
+        path: "src/config.env",
+        content: [
+          "# Production config",
+          "AWS_ACCESS_KEY_ID=AKIAI44QH8DHBG5BR29Q",
+          "DB_URL=postgres://admin:s3cr3tPass@db.internal:5432/prod",
+          "HIGH_ENTROPY_TOKEN=aB3dEfGh1jK2MnOp4rStUvWxYz5678",
+          "IGNORED_TEST_KEY=AKIAI44QH8DHBG5BR29Q # kleangit-ignore"
+        ].join("\n")
+      },
+      bloat: {
+        path: "database/backup.sql",
+        content: "-- Large SQL dump accidentally staged for commit\nSELECT * FROM users;\n"
+      },
+      deps: {
+        path: "package.json",
+        content: JSON.stringify({
+          name: "demo-app",
+          version: "1.0.0",
+          dependencies: {
+            express: "^4.18.2",
+            lodash: "^4.17.21",
+            moment: "^2.30.1"
+          }
+        }, null, 2)
+      },
+      clean: {
+        path: "src/App.java",
+        content: [
+          "package com.example;",
+          "",
+          "public class App {",
+          "    public static void main(String[] args) {",
+          "        System.out.println(\"Hello KleanGit!\");",
+          "    }",
+          "}"
+        ].join("\n")
+      }
+    };
+
+    function loadPreset(name) {
+      const p = PRESETS[name];
+      document.getElementById("filePath").value = p.path;
+      document.getElementById("fileContent").value = p.content;
+      runScan();
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabConsole").classList.toggle("active", tab === "console");
+      document.getElementById("tabSarif").classList.toggle("active", tab === "sarif");
+      document.getElementById("consoleOutput").classList.toggle("hidden", tab !== "console");
+      document.getElementById("sarifOutput").classList.toggle("hidden", tab !== "sarif");
+    }
+
+    async function runScan() {
+      const path = document.getElementById("filePath").value.trim() || "sample.txt";
+      const content = document.getElementById("fileContent").value;
+      const modules = [];
+      if (document.getElementById("modSecrets").checked) modules.push("secrets");
+      if (document.getElementById("modBloat").checked) modules.push("bloat");
+      if (document.getElementById("modDeps").checked) modules.push("deps");
+
+      const consoleEl = document.getElementById("consoleOutput");
+      consoleEl.textContent = "Scanning...";
+
+      try {
+        const res = await fetch("/api/scan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ files: [{ path, content }], modules })
+        });
+        const data = await res.json();
+
+        document.getElementById("cntCritical").textContent = data.criticalCount;
+        document.getElementById("cntWarning").textContent = data.warningCount;
+        document.getElementById("cntTotal").textContent = data.findings.length;
+
+        const badge = document.getElementById("exitBadge");
+        badge.style.display = "inline-block";
+        badge.textContent = `Exit Code: ${data.exitCode}`;
+        badge.style.color = data.exitCode === 0 ? "var(--green)" : (data.exitCode === 1 ? "var(--red)" : "var(--yellow)");
+
+        if (data.findings.length === 0) {
+          consoleEl.innerHTML = `<div class="finding CLEAN">✅ CLEAN — No secrets, bloat, or unused dependencies detected.</div>`;
+        } else {
+          consoleEl.innerHTML = data.findings.map(f => {
+            const loc = f.line > 0 ? `${escapeHtml(f.filePath)}:${f.line}` : escapeHtml(f.filePath);
+            const icon = f.severity === "CRITICAL" ? "🔴" : "🟡";
+            return `<div class="finding ${f.severity}">
+              <div>${icon} <span class="sev-${f.severity}">${f.severity}</span> [${escapeHtml(f.ruleId)} · ${escapeHtml(f.ruleName)}] — <strong>${loc}</strong></div>
+              <div style="margin-top:4px;">→ ${escapeHtml(f.message)}</div>
+              ${f.snippet ? `<div style="color:var(--muted);margin-top:2px;">snippet: ${escapeHtml(f.snippet)}</div>` : ""}
+            </div>`;
+          }).join("");
+        }
+
+        document.getElementById("sarifOutput").textContent = data.sarif;
+      } catch (err) {
+        consoleEl.textContent = "Error running scan: " + err.message;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Load initial preset
+    loadPreset("secrets");
+  </script>
+</body>
+</html>
